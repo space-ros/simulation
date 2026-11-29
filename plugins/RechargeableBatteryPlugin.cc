@@ -630,7 +630,7 @@ void RechargeableBatteryPlugin::PostUpdate(const gz::sim::UpdateInfo &_info,
         msg.set_power_supply_status(gz::msgs::BatteryState::CHARGING);
     else if (this->dataPtr->startDraining)
         msg.set_power_supply_status(gz::msgs::BatteryState::DISCHARGING);
-    else if (!this->dataPtr->StateOfCharge() > 0.9)
+    else if (this->dataPtr->StateOfCharge() > 0.9)
         msg.set_power_supply_status(gz::msgs::BatteryState::FULL);
     else
         msg.set_power_supply_status(gz::msgs::BatteryState::NOT_CHARGING);
